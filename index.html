@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Room Wireframe</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: rgb(255, 78, 78);
+      background-image: url('background.jpg'); /* your room background */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Image buttons */
+    .item-btn {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .item-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Textbox styling */
+    .textbox {
+      display: none; /* hidden by default */
+      position: absolute;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0);
+      color: #fff;
+      border-radius: 8px;
+      max-width: 220px;
+      z-index: 1000;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* Intro text */
+    .intro-text {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      background-color: rgba(0, 0, 0, 0);
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Image buttons -->
+  <img class="item-btn" src="posterfinal.png" style="top: 20%; left: 25%; width: 200px; height: auto;" data-text="Your dreams, idols and ambitions in printed format. It is crucial to keep reminding yourself why you are here in the samé place as your peers, as well as who inspired you to take these steps that led you here. NEXT CLUE: IT'S CREEPING AROUND NEAR THE BED">
+  <img class="item-btn" src="clockfinal.png" style="top: 45%; left: 60%; width: 80px; height: auto;" data-text="If your goal for tomorrow is to keep following your dreams, you have to make sure you wake up on time! Organisation is key................................................. NEXT CLUE: 
+WRITING'S ON THE WALL!">
+  <img class="item-btn" src="lampfinal.png" style="top: 60%; left: 83%; width: 200px; height: auto;" data-text="In order to enter dreamland, you have to clear your mind. Absence of light is required LINK TO VIDEO">
+
+  <img class="item-btn" src="goosefinal.png" style="top: 75%; left: 17%; width: 150px; height: auto;" data-text="Every fear you have of the future, you can choose to ignore it or acknowledge it, but never let it hold you back NEXT CLUE: ITS PLACED ON THE BEDSIDE TABLE, TURN IT OFF TO GET SOME SLEEP">
+
+  <!-- Intro text -->
+  <div class="intro-text">
+    SET AN ALARM FOR TOMORROW @ 7:00 AM
+  </div>
+
+  <!-- Textbox -->
+  <div id="textbox" class="textbox"></div>
+
+<script>
+  const buttons = document.querySelectorAll('.item-btn');
+  const textbox = document.getElementById('textbox');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); // prevent body click from closing immediately
+
+      // If this is the lamp, add an HTML link instead of plain text
+      if (btn.src.includes('lampfinal.png')) {
+        textbox.innerHTML = `
+          <p>In order to enter dreamland, you have to clear your mind.<br>Absence of light is required.</p>
+          <p><a href="https://youtu.be/OW9yM1bm_5Q?si=vlUwUn8lk1IGxGhh" target="_blank" style="color: #00ffff; text-decoration: underline;">Click here to watch the video</a></p>
+        `;
+      } else {
+        // For all other objects, show the plain data-text
+        textbox.textContent = btn.dataset.text;
+      }
+
+      const rect = btn.getBoundingClientRect();
+      textbox.style.top = `${rect.bottom + window.scrollY + 10}px`;
+      textbox.style.left = `${rect.left + window.scrollX}px`;
+      textbox.style.display = 'block';
+
+      // Keep it visible for 10 seconds before hiding
+      clearTimeout(window.textboxTimeout);
+      window.textboxTimeout = setTimeout(() => {
+        textbox.style.display = 'none';
+      }, 10000);
+    });
+  });
+
+  // Hide textbox when clicking elsewhere
+  document.addEventListener('click', () => {
+    textbox.style.display = 'none';
+  });
+</script>
+
+
+</body>
+</html>
